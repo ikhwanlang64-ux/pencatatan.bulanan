@@ -17,6 +17,7 @@
       background-color: #f1f5f9;
       -webkit-tap-highlight-color: transparent;
     }
+    /* Mencegah auto-zoom di layar HP (iOS/Android) saat mengetik di input */
     input, select, button {
       font-size: 16px;
     }
@@ -40,7 +41,7 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- ================= HALAMAN LOGIN / BUAT AKUN ================= -->
+  <!-- ================= HALAMAN LOGIN / BUAT AKUN (HALAMAN UTAMA AWAL) ================= -->
   <div id="authSection" class="flex-1 flex items-center justify-center p-4 sm:p-6">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
       <div class="flex flex-col items-center text-center mb-6">
@@ -50,7 +51,7 @@
           </svg>
         </div>
         <h1 id="authTitle" class="text-xl sm:text-2xl font-bold text-slate-900">Masuk ke Akun Anda</h1>
-        <p id="authSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1">Sinkron otomatis di Laptop & HP Anda</p>
+        <p id="authSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1">Catatan keuangan tersimpan terpisah untuk setiap akun</p>
       </div>
 
       <!-- Alert Pesan Error / Sukses Auth -->
@@ -65,29 +66,14 @@
 
         <div>
           <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">Password</label>
-          <div class="relative">
-            <input type="password" id="authPassword" autocomplete="current-password" placeholder="Minimal 2 huruf atau angka" required
-              class="w-full rounded-xl border border-slate-300 pl-4 pr-12 py-3 text-base sm:text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
-            <!-- Tombol Ikon Mata untuk Melihat/Menyembunyikan Password -->
-            <button type="button" id="togglePasswordBtn" aria-label="Lihat atau sembunyikan password"
-              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-indigo-600 focus:outline-none">
-              <!-- Ikon Mata Terbuka -->
-              <svg id="eyeOpenIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <!-- Ikon Mata Dicoret (Hidden by default) -->
-              <svg id="eyeClosedIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-              </svg>
-            </button>
-          </div>
+          <input type="password" id="authPassword" autocomplete="current-password" placeholder="Minimal 2 huruf atau angka" required
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base sm:text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200">
           <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5">*Nama & password minimal 2 karakter (huruf, angka, atau campuran)</p>
         </div>
 
         <button type="submit" id="authSubmitBtn"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 px-4 rounded-xl shadow-sm transition active:scale-[0.98] text-base sm:text-sm flex items-center justify-center gap-2">
-          <span>Login</span>
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 px-4 rounded-xl shadow-sm transition active:scale-[0.98] text-base sm:text-sm">
+          Login
         </button>
       </form>
 
@@ -107,7 +93,7 @@
 
   <!-- ================= APLIKASI UTAMA ================= -->
   <div id="appSection" class="hidden flex-1 flex flex-col">
-    <!-- Header Sticky -->
+    <!-- Header Sticky agar nyaman di HP -->
     <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-30">
       <div class="max-w-6xl mx-auto px-3.5 sm:px-4 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center justify-between">
@@ -122,12 +108,11 @@
               <p class="text-indigo-100 text-[11px] sm:text-xs flex items-center gap-1.5 mt-0.5">
                 <span>Akun:</span>
                 <span id="activeUserLabel" class="font-semibold bg-white/20 px-2 py-0.5 rounded text-white">-</span>
-                <span id="syncBadge" class="text-[10px] bg-emerald-400/20 text-emerald-100 px-1.5 py-0.5 rounded">Cloud Aktif</span>
               </p>
             </div>
           </div>
 
-          <!-- Tombol Keluar khusus tampilan HP -->
+          <!-- Tombol Keluar khusus tampilan HP (di kanan atas) -->
           <button type="button" onclick="logoutUser()" class="sm:hidden inline-flex items-center gap-1 bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm active:scale-95">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -136,7 +121,7 @@
           </button>
         </div>
 
-        <!-- Filter Bulan & Tahun + Tombol Refresh & Keluar Desktop -->
+        <!-- Filter Bulan & Tahun + Tombol Keluar Desktop -->
         <div class="flex items-center justify-between sm:justify-end gap-2">
           <div class="flex-1 sm:flex-initial grid grid-cols-2 sm:flex items-center bg-indigo-700/80 px-3 py-2 sm:py-1.5 rounded-xl border border-indigo-500/40">
             <select id="filterBulan" class="bg-transparent text-white text-sm font-medium focus:outline-none cursor-pointer w-full">
@@ -157,14 +142,6 @@
             </select>
           </div>
 
-          <!-- Tombol Sinkronisasi Manual -->
-          <button type="button" onclick="syncCloudData(true)" title="Segarkan data dari cloud"
-            class="bg-indigo-700/80 hover:bg-indigo-800 text-white p-2.5 sm:p-2 rounded-xl border border-indigo-500/40 transition active:scale-95">
-            <svg id="syncIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-          </button>
-
           <button type="button" onclick="logoutUser()" class="hidden sm:inline-flex items-center gap-1.5 bg-rose-500 hover:bg-rose-600 text-white text-sm font-medium px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -178,8 +155,9 @@
     <!-- Main Container -->
     <main class="max-w-6xl w-full mx-auto px-3.5 sm:px-4 py-4 sm:py-6 flex-1 space-y-5 sm:space-y-6 pb-10">
 
-      <!-- Ringkasan Bulanan -->
+      <!-- Ringkasan Bulanan (Cards: 2 kolom sejajar di HP untuk Masuk/Keluar, 1 kolom penuh untuk Sisa Saldo) -->
       <section class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+        <!-- Total Pemasukan -->
         <div class="bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
           <div class="min-w-0">
             <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 truncate">Pemasukan</p>
@@ -193,6 +171,7 @@
           </div>
         </div>
 
+        <!-- Total Pengeluaran -->
         <div class="bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
           <div class="min-w-0">
             <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 truncate">Pengeluaran</p>
@@ -206,6 +185,7 @@
           </div>
         </div>
 
+        <!-- Sisa Saldo -->
         <div class="col-span-2 md:col-span-1 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
           <div class="min-w-0">
             <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Sisa Saldo Bulanan</p>
@@ -220,11 +200,12 @@
         </div>
       </section>
 
-      <!-- Grid Utama -->
+      <!-- Grid Utama: Form Input & Rekapan -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
 
-        <!-- Form Input -->
+        <!-- Kolom Kiri: Form Input (5 Kolom) -->
         <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <!-- Tab Switcher -->
           <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50/70">
             <button id="tabPengeluaran" type="button" onclick="switchTab('pengeluaran')"
               class="py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-rose-500 text-rose-600 bg-white transition flex items-center justify-center gap-2">
@@ -270,7 +251,7 @@
             </button>
           </form>
 
-          <!-- Form Pemasukan -->
+          <!-- Form Pemasukan (Hidden by default) -->
           <form id="formPemasukan" class="p-4 sm:p-5 space-y-4 hidden">
             <div>
               <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Pemasukan</label>
@@ -303,8 +284,9 @@
           </form>
         </div>
 
-        <!-- Rekapan Bulanan -->
+        <!-- Kolom Kanan: Rekapan Bulanan & Tombol Unduh PDF (7 Kolom) -->
         <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 flex flex-col">
+          <!-- Header Tabel -->
           <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="text-base font-bold text-slate-800">Rekapan Transaksi Bulanan</h3>
@@ -320,6 +302,7 @@
             </button>
           </div>
 
+          <!-- Filter Jenis Transaksi -->
           <div class="px-4 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="setFilterJenis('semua')" id="btnFilterSemua" class="px-2.5 py-1.5 rounded-lg font-semibold bg-indigo-100 text-indigo-700 transition text-xs">Semua</button>
@@ -329,10 +312,12 @@
             <span id="jumlahItem" class="text-slate-400 font-medium">0 transaksi</span>
           </div>
 
-          <!-- Tampilan Mobile Card List -->
-          <div id="mobileList" class="sm:hidden divide-y divide-slate-100 max-h-[460px] overflow-y-auto custom-scroll"></div>
+          <!-- Tampilan Mobile Card List (Nyaman di layar HP tanpa geser samping) -->
+          <div id="mobileList" class="sm:hidden divide-y divide-slate-100 max-h-[460px] overflow-y-auto custom-scroll">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
 
-          <!-- Tampilan Tabel Desktop -->
+          <!-- Tampilan Tabel Desktop / Tablet -->
           <div class="hidden sm:block overflow-x-auto custom-scroll max-h-[440px]">
             <table class="w-full text-left border-collapse">
               <thead class="bg-slate-50 sticky top-0 z-10 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
@@ -344,7 +329,9 @@
                   <th class="py-3 px-3 font-semibold text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="tabelBody" class="divide-y divide-slate-100 text-sm"></tbody>
+              <tbody id="tabelBody" class="divide-y divide-slate-100 text-sm">
+                <!-- Diisi otomatis via JavaScript -->
+              </tbody>
             </table>
           </div>
 
@@ -371,13 +358,11 @@
   </div>
 
   <script>
-    // ==================== KONFIGURASI CLOUD DATABASE (FIREBASE) ====================
-    // Ganti URL di bawah ini dengan URL Firebase Realtime Database milik Anda
-    // Contoh: "https://keuangan-ku-default-rtdb.asia-southeast1.firebasedatabase.app"
-    const FIREBASE_DB_URL = "https://ISI-DENGAN-URL-FIREBASE-ANDA.firebasedatabase.app";
+    // ==================== KONFIGURASI & STORAGE KEYS ====================
+    const USERS_KEY = 'keuangan_app_users_v1';
+    const CURRENT_USER_KEY = 'keuangan_app_current_user_v1';
+    const INACTIVE_MONTHS_LIMIT = 8; // Batas tidak aktif 8 bulan
 
-    const CURRENT_USER_KEY = 'keuangan_app_current_user_v2';
-    const INACTIVE_MONTHS_LIMIT = 8;
     const NAMA_BULAN = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
@@ -388,96 +373,76 @@
     let transaksiList = [];
     let filterJenis = 'semua';
 
-    // ==================== TOGGLE LIHAT / SEMBUNYIKAN PASSWORD ====================
-    document.getElementById('togglePasswordBtn').addEventListener('click', () => {
-      const passInput = document.getElementById('authPassword');
-      const eyeOpen = document.getElementById('eyeOpenIcon');
-      const eyeClosed = document.getElementById('eyeClosedIcon');
-
-      if (passInput.type === 'password') {
-        passInput.type = 'text';
-        eyeOpen.classList.add('hidden');
-        eyeClosed.classList.remove('hidden');
-      } else {
-        passInput.type = 'password';
-        eyeOpen.classList.remove('hidden');
-        eyeClosed.classList.add('hidden');
-      }
-    });
-
-    // ==================== HELPER CLOUD API (FIREBASE REST) ====================
-    function isFirebaseConfigured() {
-      return FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("ISI-DENGAN-URL-FIREBASE-ANDA");
+    // ==================== HELPER AUTENTIKASI & AUTO-CLEANUP ====================
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
     }
 
-    function cleanBaseUrl() {
-      return FIREBASE_DB_URL.replace(/\/+$/, '');
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
     }
 
-    async function cloudGet(path) {
-      const res = await fetch(`${cleanBaseUrl()}/${path}.json`);
-      if (!res.ok) throw new Error('Gagal terhubung ke server cloud.');
-      return await res.json();
+    function getUserTransactionsKey(username) {
+      return `keuangan_tx_${username.toLowerCase()}`;
     }
 
-    async function cloudPut(path, data) {
-      const res = await fetch(`${cleanBaseUrl()}/${path}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error('Gagal menyimpan data ke server cloud.');
-      return await res.json();
-    }
-
-    async function cloudPatch(path, data) {
-      const res = await fetch(`${cleanBaseUrl()}/${path}.json`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error('Gagal memperbarui data di server cloud.');
-      return await res.json();
-    }
-
-    async function cloudDelete(path) {
-      const res = await fetch(`${cleanBaseUrl()}/${path}.json`, {
-        method: 'DELETE'
-      });
-      if (!res.ok) throw new Error('Gagal menghapus data di server cloud.');
-    }
-
-    // ==================== AUTO-CLEANUP AKUN TIDAK AKTIF >= 8 BULAN ====================
     function getEightMonthsAgoTimestamp() {
       const cutoff = new Date();
       cutoff.setMonth(cutoff.getMonth() - INACTIVE_MONTHS_LIMIT);
       return cutoff.getTime();
     }
 
-    async function cleanupInactiveCloudAccounts() {
-      if (!isFirebaseConfigured()) return [];
-      try {
-        const allUsers = await cloudGet('users');
-        if (!allUsers) return [];
-
-        const cutoffTime = getEightMonthsAgoTimestamp();
-        const deletedNames = [];
-
-        for (const [key, userObj] of Object.entries(allUsers)) {
-          if (userObj && typeof userObj.lastActive === 'number' && userObj.lastActive < cutoffTime) {
-            await cloudDelete(`users/${key}`);
-            await cloudDelete(`transactions/${key}`);
-            deletedNames.push(userObj.username || key);
-          }
-        }
-        return deletedNames;
-      } catch (err) {
-        console.warn('Auto-cleanup dilewati:', err.message);
-        return [];
+    function updateUserActivity(username) {
+      if (!username) return;
+      const users = getUsers();
+      const idx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
+      if (idx !== -1) {
+        users[idx].lastActive = Date.now();
+        saveUsers(users);
       }
     }
 
-    // ==================== AUTENTIKASI LINTAS PERANGKAT ====================
+    function cleanupInactiveAccounts() {
+      const users = getUsers();
+      if (users.length === 0) return [];
+
+      const cutoffTime = getEightMonthsAgoTimestamp();
+      const activeUsers = [];
+      const deletedUsernames = [];
+
+      users.forEach(user => {
+        const lastActive = typeof user.lastActive === 'number' ? user.lastActive : Date.now();
+        if (lastActive < cutoffTime) {
+          localStorage.removeItem(getUserTransactionsKey(user.username));
+          deletedUsernames.push(user.username);
+        } else {
+          activeUsers.push({ ...user, lastActive });
+        }
+      });
+
+      if (deletedUsernames.length > 0) {
+        saveUsers(activeUsers);
+        const savedSession = localStorage.getItem(CURRENT_USER_KEY);
+        if (savedSession && deletedUsernames.some(u => u.toLowerCase() === savedSession.toLowerCase())) {
+          localStorage.removeItem(CURRENT_USER_KEY);
+        }
+      }
+
+      return deletedUsernames;
+    }
+
+    function loadUserTransactions(username) {
+      const key = getUserTransactionsKey(username);
+      transaksiList = JSON.parse(localStorage.getItem(key)) || [];
+    }
+
+    function saveUserTransactions() {
+      if (!currentUser) return;
+      const key = getUserTransactionsKey(currentUser);
+      localStorage.setItem(key, JSON.stringify(transaksiList));
+      updateUserActivity(currentUser);
+    }
+
     function isValidCredential(str) {
       const trimmed = str.trim();
       return /^[a-zA-Z0-9]{2,}$/.test(trimmed);
@@ -496,35 +461,21 @@
       document.getElementById('authAlert').classList.add('hidden');
     }
 
-    function setAuthLoading(isLoading) {
-      const btn = document.getElementById('authSubmitBtn');
-      btn.disabled = isLoading;
-      if (isLoading) {
-        btn.innerHTML = `<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Memproses...`;
-      } else {
-        btn.textContent = isRegisterMode ? 'Daftar & Buat Akun' : 'Login';
-      }
-    }
-
+    // Pastikan mode form autentikasi selalu bisa di-reset ke halaman Login
     function setAuthMode(registerMode) {
       isRegisterMode = registerMode;
       hideAuthAlert();
       document.getElementById('authForm').reset();
 
-      // Kembalikan tipe password ke hidden saat berpindah mode
-      document.getElementById('authPassword').type = 'password';
-      document.getElementById('eyeOpenIcon').classList.remove('hidden');
-      document.getElementById('eyeClosedIcon').classList.add('hidden');
-
       if (isRegisterMode) {
         document.getElementById('authTitle').textContent = 'Buat Akun Baru';
-        document.getElementById('authSubtitle').textContent = 'Akun bisa dibuka dari Laptop maupun HP';
+        document.getElementById('authSubtitle').textContent = 'Daftarkan nama dan password untuk menyimpan catatan Anda';
         document.getElementById('authSubmitBtn').textContent = 'Daftar & Buat Akun';
         document.getElementById('authSwitchText').textContent = 'Sudah memiliki akun?';
         document.getElementById('authSwitchBtn').textContent = 'Login';
       } else {
         document.getElementById('authTitle').textContent = 'Masuk ke Akun Anda';
-        document.getElementById('authSubtitle').textContent = 'Sinkron otomatis di Laptop & HP Anda';
+        document.getElementById('authSubtitle').textContent = 'Catatan keuangan tersimpan terpisah untuk setiap akun';
         document.getElementById('authSubmitBtn').textContent = 'Login';
         document.getElementById('authSwitchText').textContent = 'Belum memiliki akun?';
         document.getElementById('authSwitchBtn').textContent = 'Buat akun';
@@ -535,18 +486,15 @@
       setAuthMode(!isRegisterMode);
     });
 
-    document.getElementById('authForm').addEventListener('submit', async (e) => {
+    // Submit Form Login / Register
+    document.getElementById('authForm').addEventListener('submit', (e) => {
       e.preventDefault();
       hideAuthAlert();
 
-      if (!isFirebaseConfigured()) {
-        showAuthAlert('URL Database Firebase belum diisi di dalam kode HTML. Silakan isi variabel FIREBASE_DB_URL terlebih dahulu.');
-        return;
-      }
+      cleanupInactiveAccounts();
 
       const rawUsername = document.getElementById('authUsername').value.trim();
       const rawPassword = document.getElementById('authPassword').value.trim();
-      const userKey = rawUsername.toLowerCase();
 
       if (!isValidCredential(rawUsername)) {
         showAuthAlert('Nama akun minimal 2 karakter (huruf atau angka, tanpa spasi/simbol).');
@@ -558,56 +506,50 @@
         return;
       }
 
-      setAuthLoading(true);
-      try {
-        await cleanupInactiveCloudAccounts();
-        const existingUser = await cloudGet(`users/${userKey}`);
+      const users = getUsers();
 
-        if (isRegisterMode) {
-          if (existingUser) {
-            showAuthAlert('Nama akun sudah terdaftar. Silakan gunakan nama lain atau klik Login.');
-            setAuthLoading(false);
-            return;
-          }
-
-          await cloudPut(`users/${userKey}`, {
-            username: rawUsername,
-            password: rawPassword,
-            lastActive: Date.now()
-          });
-
-          setAuthMode(false);
-          await loginSuccess(rawUsername);
-          showToast(`Akun "${rawUsername}" berhasil dibuat & tersimpan di cloud!`, 'emerald');
-        } else {
-          if (!existingUser || existingUser.password !== rawPassword) {
-            showAuthAlert('Nama akun atau password salah, atau akun belum terdaftar.');
-            setAuthLoading(false);
-            return;
-          }
-
-          await loginSuccess(existingUser.username || rawUsername);
-          showToast(`Selamat datang, ${existingUser.username || rawUsername}!`, 'emerald');
+      if (isRegisterMode) {
+        const exists = users.some(u => u.username.toLowerCase() === rawUsername.toLowerCase());
+        if (exists) {
+          showAuthAlert('Nama akun sudah terdaftar. Gunakan nama lain atau silakan Login.');
+          return;
         }
-      } catch (err) {
-        showAuthAlert('Gagal terhubung ke internet/database. Pastikan koneksi internet aktif.');
-      } finally {
-        setAuthLoading(false);
+
+        users.push({
+          username: rawUsername,
+          password: rawPassword,
+          lastActive: Date.now()
+        });
+        saveUsers(users);
+
+        // Kembalikan state form ke halaman Login sebelum masuk ke aplikasi
+        setAuthMode(false);
+        loginSuccess(rawUsername);
+        showToast(`Akun "${rawUsername}" berhasil dibuat!`, 'emerald');
+      } else {
+        const matchedUser = users.find(
+          u => u.username.toLowerCase() === rawUsername.toLowerCase() && u.password === rawPassword
+        );
+
+        if (!matchedUser) {
+          showAuthAlert('Nama akun atau password salah, atau akun telah terhapus karena tidak aktif selama 8 bulan.');
+          return;
+        }
+
+        loginSuccess(matchedUser.username);
+        showToast(`Selamat datang, ${matchedUser.username}!`, 'emerald');
       }
     });
 
-    async function loginSuccess(username) {
+    function loginSuccess(username) {
       currentUser = username;
-      const userKey = username.toLowerCase();
       localStorage.setItem(CURRENT_USER_KEY, username);
-
-      // Update timestamp aktif di cloud
-      await cloudPatch(`users/${userKey}`, { lastActive: Date.now() });
+      updateUserActivity(username);
 
       document.getElementById('activeUserLabel').textContent = username;
-      setAuthMode(false);
+      setAuthMode(false); // Pastikan layar auth dalam posisi Login
 
-      await syncCloudData(false);
+      loadUserTransactions(username);
 
       document.getElementById('authSection').classList.add('hidden');
       document.getElementById('appSection').classList.remove('hidden');
@@ -616,49 +558,20 @@
       renderApp();
     }
 
+    // Fungsi Keluar (Logout) -> Langsung otomatis kembali ke halaman Login
     function logoutUser() {
       currentUser = null;
       transaksiList = [];
       localStorage.removeItem(CURRENT_USER_KEY);
 
+      // Reset paksa ke mode Login (bukan Buat Akun)
       setAuthMode(false);
+
       document.getElementById('appSection').classList.add('hidden');
       document.getElementById('authSection').classList.remove('hidden');
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast('Anda telah keluar. Silakan login kembali.', 'indigo');
-    }
-
-    // ==================== SINKRONISASI DATA CLOUD ====================
-    async function syncCloudData(showNotif = false) {
-      if (!currentUser || !isFirebaseConfigured()) return;
-      const userKey = currentUser.toLowerCase();
-      const syncIcon = document.getElementById('syncIcon');
-      if (syncIcon) syncIcon.classList.add('animate-spin');
-
-      try {
-        const rawTx = await cloudGet(`transactions/${userKey}`);
-        if (!rawTx) {
-          transaksiList = [];
-        } else if (Array.isArray(rawTx)) {
-          transaksiList = rawTx.filter(Boolean);
-        } else {
-          transaksiList = Object.values(rawTx).filter(Boolean);
-        }
-        renderApp();
-        if (showNotif) showToast('Data berhasil disinkronkan!', 'emerald');
-      } catch (err) {
-        if (showNotif) showToast('Gagal menyinkronkan data. Periksa internet.', 'rose');
-      } finally {
-        if (syncIcon) syncIcon.classList.remove('animate-spin');
-      }
-    }
-
-    async function saveTransactionsToCloud() {
-      if (!currentUser || !isFirebaseConfigured()) return;
-      const userKey = currentUser.toLowerCase();
-      await cloudPut(`transactions/${userKey}`, transaksiList);
-      await cloudPatch(`users/${userKey}`, { lastActive: Date.now() });
     }
 
     // ==================== HELPER KEUANGAN ====================
@@ -697,9 +610,16 @@
       }, 2600);
     }
 
-    // ==================== INISIALISASI ====================
-    document.addEventListener('DOMContentLoaded', async () => {
+    // ==================== INISIALISASI APLIKASI ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Pastikan halaman awal default adalah mode Login
       setAuthMode(false);
+
+      // Bersihkan akun yang tidak aktif >= 8 bulan
+      const deletedAccounts = cleanupInactiveAccounts();
+      if (deletedAccounts.length > 0) {
+        showToast(`${deletedAccounts.length} akun tidak aktif (>8 bulan) telah dihapus otomatis.`, 'amber');
+      }
 
       const today = new Date();
       const yyyy = today.getFullYear();
@@ -710,6 +630,7 @@
       document.getElementById('tglPengeluaran').value = todayStr;
       document.getElementById('tglPemasukan').value = todayStr;
 
+      // Isi dropdown tahun
       const selectTahun = document.getElementById('filterTahun');
       for (let y = yyyy - 3; y <= yyyy + 2; y++) {
         const opt = document.createElement('option');
@@ -728,18 +649,15 @@
       document.getElementById('filterBulan').addEventListener('change', renderApp);
       document.getElementById('filterTahun').addEventListener('change', renderApp);
 
-      // Cek sesi login tersimpan di perangkat ini
+      // Cek apakah ada sesi akun yang sedang aktif
       const savedSessionUser = localStorage.getItem(CURRENT_USER_KEY);
-      if (savedSessionUser && isFirebaseConfigured()) {
-        try {
-          const userData = await cloudGet(`users/${savedSessionUser.toLowerCase()}`);
-          if (userData) {
-            await loginSuccess(userData.username || savedSessionUser);
-          } else {
-            localStorage.removeItem(CURRENT_USER_KEY);
-          }
-        } catch (e) {
-          console.warn('Sesi gagal dipulihkan:', e);
+      if (savedSessionUser) {
+        const users = getUsers();
+        const validUser = users.find(u => u.username.toLowerCase() === savedSessionUser.toLowerCase());
+        if (validUser) {
+          loginSuccess(validUser.username);
+        } else {
+          localStorage.removeItem(CURRENT_USER_KEY);
         }
       }
     });
@@ -764,7 +682,8 @@
       }
     }
 
-    document.getElementById('formPengeluaran').addEventListener('submit', async (e) => {
+    // Simpan Pengeluaran
+    document.getElementById('formPengeluaran').addEventListener('submit', (e) => {
       e.preventDefault();
       if (!currentUser) return;
 
@@ -785,20 +704,17 @@
         jenis: 'pengeluaran'
       });
 
+      saveUserTransactions();
       syncFilterToDate(tanggal);
+
       document.getElementById('namaBarang').value = '';
       document.getElementById('nominalPengeluaran').value = '';
       renderApp();
-
-      try {
-        await saveTransactionsToCloud();
-        showToast('Pengeluaran tersimpan di cloud!', 'rose');
-      } catch (err) {
-        showToast('Gagal menyimpan ke cloud. Cek internet!', 'rose');
-      }
+      showToast('Pengeluaran berhasil dicatat!', 'rose');
     });
 
-    document.getElementById('formPemasukan').addEventListener('submit', async (e) => {
+    // Simpan Pemasukan
+    document.getElementById('formPemasukan').addEventListener('submit', (e) => {
       e.preventDefault();
       if (!currentUser) return;
 
@@ -819,17 +735,13 @@
         jenis: 'pemasukan'
       });
 
+      saveUserTransactions();
       syncFilterToDate(tanggal);
+
       document.getElementById('sumberPemasukan').value = '';
       document.getElementById('nominalPemasukan').value = '';
       renderApp();
-
-      try {
-        await saveTransactionsToCloud();
-        showToast('Pemasukan tersimpan di cloud!', 'emerald');
-      } catch (err) {
-        showToast('Gagal menyimpan ke cloud. Cek internet!', 'rose');
-      }
+      showToast('Pemasukan bulan ini ditambahkan!', 'emerald');
     });
 
     function syncFilterToDate(dateStr) {
@@ -838,16 +750,12 @@
       document.getElementById('filterBulan').value = parseInt(m, 10) - 1;
     }
 
-    async function hapusTransaksi(id) {
+    function hapusTransaksi(id) {
       if (!currentUser) return;
       transaksiList = transaksiList.filter(item => item.id !== id);
+      saveUserTransactions();
       renderApp();
-      try {
-        await saveTransactionsToCloud();
-        showToast('Catatan dihapus', 'slate');
-      } catch (err) {
-        showToast('Gagal menghapus di cloud', 'rose');
-      }
+      showToast('Catatan dihapus', 'slate');
     }
 
     function setFilterJenis(jenis) {
@@ -937,6 +845,7 @@
           const tglText = formatTanggalIndo(item.tanggal);
           const nominalText = `${isMasuk ? '+' : '-'} ${formatRupiah(item.nominal)}`;
 
+          // 1. Render baris untuk Desktop Table
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-slate-50/90 transition';
           tr.innerHTML = `
@@ -965,6 +874,7 @@
           `;
           tbody.appendChild(tr);
 
+          // 2. Render kartu ringkas untuk HP (Mobile List)
           const card = document.createElement('div');
           card.className = 'p-4 flex items-center justify-between gap-3 active:bg-slate-50';
           card.innerHTML = `
