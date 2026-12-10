@@ -50,7 +50,6 @@
           </svg>
         </div>
         <h1 id="authTitle" class="text-xl sm:text-2xl font-bold text-slate-900">Masuk ke Akun Anda</h1>
-        <p id="authSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
       </div>
 
       <!-- Alert Pesan Error / Sukses Auth -->
@@ -512,13 +511,11 @@
 
       if (isRegisterMode) {
         document.getElementById('authTitle').textContent = 'Buat Akun Baru';
-        document.getElementById('authSubtitle').textContent = 'Akun bisa dibuka dari Laptop maupun HP';
         document.getElementById('authSubmitBtn').textContent = 'Daftar & Buat Akun';
         document.getElementById('authSwitchText').textContent = 'Sudah memiliki akun?';
         document.getElementById('authSwitchBtn').textContent = 'Login';
       } else {
         document.getElementById('authTitle').textContent = 'Masuk ke Akun Anda';
-        document.getElementById('authSubtitle').textContent = 'Sinkron otomatis di Laptop & HP Anda';
         document.getElementById('authSubmitBtn').textContent = 'Login';
         document.getElementById('authSwitchText').textContent = 'Belum memiliki akun?';
         document.getElementById('authSwitchBtn').textContent = 'Buat akun';
@@ -534,7 +531,7 @@
       hideAuthAlert();
 
       if (!isFirebaseConfigured()) {
-        showAuthAlert('URL Database Firebase belum diisi di dalam kode HTML. Silakan isi variabel FIREBASE_DB_URL terlebih dahulu.');
+        showAuthAlert('URL Database Firebase belum diisi di dalam kode HTML.');
         return;
       }
 
@@ -543,7 +540,7 @@
       const userKey = rawUsername.toLowerCase();
 
       if (!isValidCredential(rawUsername)) {
-        showAuthAlert('Nama akun minimal 2 karakter (huruf atau angka, tanpa spasi/simbol).');
+        showAuthAlert('Username minimal 2 karakter (huruf atau angka, tanpa spasi/simbol).');
         return;
       }
 
@@ -559,7 +556,7 @@
 
         if (isRegisterMode) {
           if (existingUser) {
-            showAuthAlert('Nama akun sudah terdaftar. Silakan gunakan nama lain atau klik Login.');
+            showAuthAlert('Username sudah terdaftar. Silakan gunakan nama lain atau klik Login.');
             setAuthLoading(false);
             return;
           }
@@ -572,10 +569,10 @@
 
           setAuthMode(false);
           await loginSuccess(rawUsername);
-          showToast(`Akun "${rawUsername}" berhasil dibuat & tersimpan di cloud!`, 'emerald');
+          showToast(`Akun "${rawUsername}" berhasil dibuat!`, 'emerald');
         } else {
           if (!existingUser || existingUser.password !== rawPassword) {
-            showAuthAlert('Nama akun atau password salah, atau akun belum terdaftar.');
+            showAuthAlert('Username atau password salah, atau akun belum terdaftar.');
             setAuthLoading(false);
             return;
           }
